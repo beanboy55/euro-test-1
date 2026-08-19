@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Middle Ages Quiz — Codex of Questions</title>
+<style>
+  :root{
+    --parchment: #ece2c8;
+    --parchment-dark: #ddc99e;
+    --ink: #2b2016;
+    --ink-soft: #56462f;
+    --wine: #7a2426;
+    --wine-deep: #591a1b;
+    --gold: #a9782f;
+    --gold-bright: #c99a44;
+    --sage: #4c5c40;
+    --correct: #3d5c34;
+    --wrong: #8c2b23;
+    --rule: rgba(43,32,22,0.25);
+  }
+
+  * { box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at 15% 10%, rgba(169,120,47,0.10), transparent 45%),
+      radial-gradient(ellipse at 85% 90%, rgba(122,36,38,0.08), transparent 50%),
+      var(--parchment);
+    color: var(--ink);
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    min-height: 100vh;
+    padding: 32px 16px 64px;
+  }
+
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* --- header --- */
+  header{
+    text-align:center;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .eyebrow{
+    font-family: Georgia, serif;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  h1{
+    font-family: 'Big Caslon', 'Book Antiqua', 'Palatino Linotype', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 52px);
+    margin: 6px 0 4px;
+    color: var(--wine-deep);
+    letter-spacing: 0.01em;
+  }
+
+  .subhead{
+    font-size: 15px;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin: 0;
+  }
+
+  .rule{
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rule) 20%, var(--rule) 80%, transparent);
+    margin: 20px 0;
+  }
+
+  /* --- scoreboard / controls --- */
+  .bar{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .score{
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+
+  .score b{
+    font-size: 17px;
+    color: var(--wine-deep);
+    letter-spacing: 0;
+    font-family: 'Big Caslon','Book Antiqua', Georgia, serif;
+  }
+
+  .progress-dots{
+    display:flex;
+    gap: 5px;
+  }
+  .dot{
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--parchment-dark);
+    border: 1px solid var(--rule);
+  }
+  .dot.done-correct{ background: var(--correct); border-color: var(--correct); }
+  .dot.done-wrong{ background: var(--wrong); border-color: var(--wrong); }
+  .dot.current{ box-shadow: 0 0 0 2px rgba(122,36,38,0.25); }
+
+  button{
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .btn{
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    padding: 9px 16px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: all 0.15s ease;
+  }
+  .btn:hover{ background: var(--ink); color: var(--parchment); }
+  .btn:focus-visible{ outline: 2px solid var(--wine); outline-offset: 2px; }
+
+  .btn-shuffle{
+    border-color: var(--gold);
+    color: var(--gold-bright);
+  }
+  .btn-shuffle:hover{ background: var(--gold); color: var(--parchment); }
+
+  /* --- card --- */
+  .card{
+    background: #fbf6e8;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 30px 28px 26px;
+    box-shadow: 0 1px 0 rgba(43,32,22,0.05), 0 12px 30px -18px rgba(43,32,22,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before{
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--wine), var(--gold) 50%, var(--wine));
+  }
+
+  .tag-row{
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+
+  .topic-tag{
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wine);
+    font-weight: 600;
+    border: 1px solid var(--wine);
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+
+  .qnum{
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-variant-numeric: oldstyle-nums;
+  }
+
+  .prompt{
+    font-family: 'Big Caslon', 'Book Antiqua', Georgia, serif;
+    font-size: clamp(19px, 3vw, 23px);
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0 0 22px;
+  }
+
+  .options{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option{
+    text-align: left;
+    background: var(--parchment);
+    border: 1px solid rgba(43,32,22,0.3);
+    border-radius: 4px;
+    padding: 13px 16px;
+    font-size: 15.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+
+  .option:hover:not(:disabled){
+    border-color: var(--wine);
+    background: #f1e6c9;
+  }
+  .option:focus-visible{ outline: 2px solid var(--wine); outline-offset: 2px; }
+
+  .option-letter{
+    flex: 0 0 auto;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .option:disabled{ cursor: default; }
+
+  .option.correct{
+    background: rgba(61,92,52,0.14);
+    border-color: var(--correct);
+  }
+  .option.correct .option-letter{
+    background: var(--correct); border-color: var(--correct); color: #fff;
+  }
+
+  .option.wrong{
+    background: rgba(140,43,35,0.10);
+    border-color: var(--wrong);
+  }
+  .option.wrong .option-letter{
+    background: var(--wrong); border-color: var(--wrong); color: #fff;
+  }
+
+  .option.faded{ opacity: 0.55; }
+
+  /* --- explanation --- */
+  .explain{
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-left: 3px solid var(--gold);
+    background: rgba(169,120,47,0.08);
+    border-radius: 0 4px 4px 0;
+    display: none;
+    animation: reveal 0.35s ease;
+  }
+  .explain.show{ display: block; }
+
+  @keyframes reveal{
+    from{ opacity: 0; transform: translateY(-4px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  .explain .verdict{
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .verdict.right{ color: var(--correct); }
+  .verdict.wrong{ color: var(--wrong); }
+
+  .explain p{
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* --- footer nav --- */
+  .footer-nav{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+  }
+
+  .next-btn{
+    background: var(--wine);
+    border: 1px solid var(--wine);
+    color: #fbf6e8;
+    padding: 11px 22px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, background 0.15s ease;
+  }
+  .next-btn.ready{ opacity: 1; pointer-events: auto; }
+  .next-btn:hover{ background: var(--wine-deep); }
+
+  .hint-text{
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  /* --- results screen --- */
+  .results{
+    text-align: center;
+    padding: 20px 10px 6px;
+  }
+  .results .seal{
+    width: 92px; height: 92px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--gold-bright), var(--wine) 70%);
+    display: flex; align-items:center; justify-content:center;
+    color: #fbf6e8;
+    font-family: 'Big Caslon', Georgia, serif;
+    font-size: 30px;
+    box-shadow: 0 8px 20px -8px rgba(89,26,27,0.6);
+  }
+  .results h2{
+    font-family: 'Big Caslon', Georgia, serif;
+    font-size: 28px;
+    margin: 0 0 6px;
+    color: var(--wine-deep);
+  }
+  .results p{ color: var(--ink-soft); margin: 0 0 24px; font-size: 14.5px; }
+
+  @media (max-width: 520px){
+    .card{ padding: 22px 18px 20px; }
+    .bar{ align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">A Study Codex</div>
+    <h1>Middle Ages &amp; the Church</h1>
+    <p class="subhead">Shuffled questions on feudalism, the papacy, and the powers of medieval Europe</p>
+  </header>
+
+  <div class="rule"></div>
+
+  <div class="bar">
+    <div class="score">
+      Score <b id="scoreText">0 / 0</b>
+      <div class="progress-dots" id="dots"></div>
+    </div>
+    <button class="btn btn-shuffle" id="reshuffleBtn">⟲ New Set</button>
+  </div>
+
+  <div class="card" id="quizCard"></div>
+
+</div>
+
+<script>
+const QUESTION_BANK = [
+  {
+    topic: "Fall of Rome",
+    prompt: "What made the Huns especially difficult for Roman and Persian armies to fight?",
+    options: [
+      "They used siege engines unknown to Europe",
+      "They fought primarily with bow and arrow on horseback",
+      "They had naval superiority in the Mediterranean",
+      "They allied with the Sassanid Empire against Rome"
+    ],
+    correct: 1,
+    explanation: "The Huns were steppe nomads who fought on horseback with bow and arrow, a style of mobile warfare that slow, ground-based Roman and Persian armies struggled to counter."
+  },
+  {
+    topic: "Fall of Rome",
+    prompt: "Which plague weakened Rome's population and military in the 2nd century CE?",
+    options: [
+      "The Black Death",
+      "The Justinian Plague",
+      "The Antonine Plague",
+      "The Plague of Athens"
+    ],
+    correct: 2,
+    explanation: "The Antonine Plague spread rapidly through the Roman Empire in the 2nd century CE, aided by Rome's extensive and well-maintained trade and road networks."
+  },
+  {
+    topic: "Fall of Rome",
+    prompt: "Why did Germanic tribes push into the Roman Empire in the 4th century CE?",
+    options: [
+      "They were invited by the Roman Senate",
+      "Overpopulation, climate change, and pressure from Gothic tribes fleeing the Huns",
+      "They sought to convert to Christianity",
+      "Rome offered them land in exchange for taxes"
+    ],
+    correct: 1,
+    explanation: "Germanic tribes were driven into Roman territory due to overpopulation, climate changes, and displacement caused by Gothic tribes who were themselves fleeing Hunnic invaders from the Asian steppe."
+  },
+  {
+    topic: "Feudalism",
+    prompt: "In the manorial system, what did serfs receive in exchange for labor and agricultural dues?",
+    options: [
+      "Full land ownership",
+      "Protection and provision during famine",
+      "A seat in the local council",
+      "Exemption from all taxation"
+    ],
+    correct: 1,
+    explanation: "Serfs (peasants) were unfree laborers who worked the land for nobles and knights in exchange for protection and provisions during hardship, while generally being restricted from leaving their estate."
+  },
+  {
+    topic: "Feudalism",
+    prompt: "What was the primary flaw of the Manorial System when facing large outside empires?",
+    options: [
+      "It had no military structure at all",
+      "It could not produce enough food",
+      "Fragmented estates could be pitted against each other by larger, more powerful empires",
+      "It relied entirely on mercenaries"
+    ],
+    correct: 2,
+    explanation: "While the system worked reasonably well against bandits and small raids, invading empires could exploit rivalries between competing European estates and small states, ultimately overwhelming them due to superior military and economic power."
+  },
+  {
+    topic: "Feudalism",
+    prompt: "The Holy Roman Empire was founded by which Frankish king in the 9th century CE?",
+    options: [
+      "Clovis",
+      "Charlemagne",
+      "Otto I",
+      "Pepin the Short"
+    ],
+    correct: 1,
+    explanation: "The Holy Roman Empire traces its founding to the Frankish king Charlemagne and his Carolingian Empire in the 9th century CE, though it remained a largely disunited, loosely federated collection of German, Czech, and Italian states."
+  },
+  {
+    topic: "Feudalism",
+    prompt: "Despite existing for roughly 1,000 years, why is the Holy Roman Empire often described as ineffective?",
+    options: [
+      "It had no emperor at all",
+      "It was a disunited mix of feudal states that elected (and sometimes ignored) the Emperor",
+      "It was conquered repeatedly by the Vikings",
+      "It banned all trade with neighboring states"
+    ],
+    correct: 1,
+    explanation: "The HRE functioned much like other fragmented collections of feudal estates — a mix of German, Czech, and Italian territories that elected the Emperor and did not always obey him."
+  },
+  {
+    topic: "Medieval Economics",
+    prompt: "What role did municipal craft guilds play in medieval towns?",
+    options: [
+      "They served as the region's military defense force",
+      "They regulated commerce, including prices, employment, quality, and production techniques",
+      "They collected taxes on behalf of the pope",
+      "They managed the Church's landholdings"
+    ],
+    correct: 1,
+    explanation: "Craft guilds were organizations of local craftsmen and merchants licensed by city governments; they dictated commerce and trade, sometimes setting minimum or maximum prices, employment terms, and production standards."
+  },
+  {
+    topic: "Medieval Economics",
+    prompt: "The Hanseatic League, established in 1368, was primarily known for dominating trade in which goods?",
+    options: [
+      "Silk and porcelain",
+      "Wool, fish, and lumber",
+      "Gold and silver coinage",
+      "Wine and olive oil"
+    ],
+    correct: 1,
+    explanation: "The Hanseatic League was a network of powerful Northern European trade cities that dominated trade in goods like wool, fish, and lumber, and was influential enough to negotiate directly with kings."
+  },
+  {
+    topic: "Medieval Economics",
+    prompt: "Which two Italian city-states rose to prominence through trade in spices and exotic goods from the Eastern Mediterranean?",
+    options: [
+      "Florence and Milan",
+      "Rome and Naples",
+      "Venice and Genoa",
+      "Pisa and Turin"
+    ],
+    correct: 2,
+    explanation: "Venice and Genoa became wealthy trade city-states focused on spices and exotic goods from the Eastern Mediterranean, along with early financial institutions such as banks."
+  },
+  {
+    topic: "Black Death",
+    prompt: "What bacterium caused the Black Death, and where did it originate?",
+    options: [
+      "Vibrio cholerae, originating in India",
+      "Yersinia pestis, originating in China",
+      "Yersinia pestis, originating in Persia",
+      "Bacillus anthracis, originating in Byzantium"
+    ],
+    correct: 1,
+    explanation: "The Black Death was caused by Yersinia pestis, which originated in China in 1331 and crossed Asian trade routes to reach Byzantine ports by 1347, carried by fleas on rats."
+  },
+  {
+    topic: "Black Death",
+    prompt: "Roughly what percentage of the total European population died from the Black Death?",
+    options: [
+      "5–10%",
+      "15–20%",
+      "35–50%",
+      "75–90%"
+    ],
+    correct: 2,
+    explanation: "While infected individuals died at rates of 50–90%, the plague as a whole wiped out an estimated 35–50% of the total European population, hitting urban centers hardest."
+  },
+  {
+    topic: "Black Death",
+    prompt: "Which areas of Europe were hit hardest by the Black Death?",
+    options: [
+      "Rural, inland farming communities",
+      "Mountain villages",
+      "Urban centers",
+      "Isolated island communities"
+    ],
+    correct: 2,
+    explanation: "The pandemic hit mainly urban centers, while many inland and rural communities remained largely unimpacted or experienced substantially delayed contact with the disease."
+  },
+  {
+    topic: "Catholic Church",
+    prompt: "According to 'The Moody Handbook of Theology,' what year marks the official beginning of the Roman Catholic Church?",
+    options: [
+      "313 C.E.",
+      "380 C.E.",
+      "590 C.E.",
+      "1054 C.E."
+    ],
+    correct: 2,
+    explanation: "590 C.E. marks the beginning of Pope Gregory I's papacy, during which lands controlled by papal authority consolidated into the Papal States, marking what some scholars consider the true start of the institutional Catholic Church."
+  },
+  {
+    topic: "Catholic Church",
+    prompt: "Who became the leading evangelist to the Gentiles after a conversion experience on the road to Damascus?",
+    options: [
+      "Simon Peter",
+      "James, brother of Jesus",
+      "Paul (formerly Saul)",
+      "Irenaeus of Lyon"
+    ],
+    correct: 2,
+    explanation: "Saul, once a persecutor of Jewish Christians, converted after a vision of Christ on the road to Damascus, adopted the name Paul, and became the early church's greatest evangelist to the Gentiles."
+  },
+  {
+    topic: "Catholic Church",
+    prompt: "In 313 C.E., Emperor Constantine legalized Christianity. What happened in 380 C.E.?",
+    options: [
+      "The Great Schism occurred",
+      "Roman Catholicism became the official state religion of Rome",
+      "The Inquisition began",
+      "Pope Gregory I began his papacy"
+    ],
+    correct: 1,
+    explanation: "In 380 C.E., Roman Catholicism became the official religion of the Roman Empire, a step beyond Constantine's 313 C.E. legalization of Christianity."
+  },
+  {
+    topic: "Catholic Church",
+    prompt: "In the Church's hierarchy, which role was considered roughly equivalent to a Roman provincial governor?",
+    options: [
+      "Pope",
+      "Cardinal",
+      "Bishop",
+      "Priest"
+    ],
+    correct: 2,
+    explanation: "Bishops held authority over a cathedral or region, functioning similarly to how Roman governors administered provinces, while priests were more akin to local town officials over a single parish."
+  },
+  {
+    topic: "Catholic Church",
+    prompt: "What event in 1054 C.E. formally divided the Roman Catholic and Eastern Orthodox churches?",
+    options: [
+      "The Council of Nicaea",
+      "The Council of Chalcedon",
+      "The Great East-West Schism",
+      "The Protestant Reformation"
+    ],
+    correct: 2,
+    explanation: "The Great East-West Schism of 1054 C.E. formally separated the Roman Catholic and Eastern Orthodox branches of Christianity, a division that remains in effect today."
+  },
+  {
+    topic: "Catholic Church",
+    prompt: "What was the 'top-down conversion' approach used by Catholic missionaries?",
+    options: [
+      "Converting entire populations simultaneously through mass baptism",
+      "Converting tribal or regional leaders first, who then enforced Catholicism on their subjects",
+      "Building cathedrals before attempting any conversions",
+      "Requiring conversion only through military conquest"
+    ],
+    correct: 1,
+    explanation: "Missionaries focused on converting tribal or regional leaders, who would then enforce Catholicism on their subjects, gradually replacing pagan holidays, temples, and artifacts with Christian versions."
+  },
+  {
+    topic: "Catholic Church",
+    prompt: "The Waldensians, followers of Peter Waldo, were persecuted primarily for criticizing which Church practice?",
+    options: [
+      "Confession",
+      "The pilgrimage",
+      "Infant baptism",
+      "The election of bishops"
+    ],
+    correct: 1,
+    explanation: "The Waldensians criticized Catholic practices such as the pilgrimage — paid journeys to see, touch, or purchase 'sacred' relics — which they viewed as a means for the Church to earn money."
+  },
+  {
+    topic: "Catholic Church",
+    prompt: "What did followers of Jan Hus (the Hussites) criticize about the Catholic Church?",
+    options: [
+      "The Church's tolerance of pagan holidays",
+      "Clerical land holdings and wealth, and the claim that only clergy could preach",
+      "The use of Latin in the mass",
+      "The Church's stance on the Crusades"
+    ],
+    correct: 1,
+    explanation: "Hussites criticized clerical land holdings and wealth and asserted that anyone, not just ordained clergy, could preach the Word of God — beliefs the Inquisition targeted from the 13th to 16th centuries."
+  },
+  {
+    topic: "Catholic Church",
+    prompt: "Followers of Nicolaus Copernicus were persecuted by the Church primarily because his heliocentric model contradicted what?",
+    options: [
+      "Church teachings on original sin",
+      "Biblical accounts of a geocentric universe",
+      "The doctrine of transubstantiation",
+      "The authority of the pope"
+    ],
+    correct: 1,
+    explanation: "Copernicus's heliocentric solar system model contradicted biblical accounts of a geocentric universe and divine celestial bodies, leading to persecution of his followers from the late Middle Ages into the 20th century."
+  },
+  {
+    topic: "Catholic Church",
+    prompt: "Despite its repressive tendencies, what positive legacy did the medieval Church leave behind?",
+    options: [
+      "It abolished serfdom",
+      "It was the primary record-keeper of medieval history, theology, and knowledge, and established universities",
+      "It ended all regional wars in Europe",
+      "It unified Europe under a single monarch"
+    ],
+    correct: 1,
+    explanation: "While holding a monopoly on literacy, the Church served as the primary — sometimes sole — record keeper of medieval history, theology, knowledge, philosophy, art, and was responsible for establishing educational institutions and universities."
+  },
+  {
+    topic: "Byzantine Empire",
+    prompt: "The Byzantine Empire was the continuation of the Roman Empire by the Greeks, ruled from which capital?",
+    options: [
+      "Rome",
+      "Alexandria",
+      "Constantinople",
+      "Antioch"
+    ],
+    correct: 2,
+    explanation: "The Byzantine Empire continued the Roman Empire under Greek rule after 330 CE, governed from the capital of Constantinople."
+  },
+  {
+    topic: "Byzantine Empire",
+    prompt: "For roughly 800 years, the Byzantine Empire served Europe as a bulwark against what?",
+    options: [
+      "Viking raids",
+      "The main thrusts of Muslim invasions (aside from Spain)",
+      "Mongol invasions",
+      "The Hanseatic League's economic dominance"
+    ],
+    correct: 1,
+    explanation: "The Byzantines served as a bulwark against the main thrusts of Muslim invasions of Europe for roughly 800 years, with Spain being a notable exception where Muslim forces did invade."
+  },
+  {
+    topic: "Byzantine Empire",
+    prompt: "What major consequence did Europe face after the Byzantine Empire's decline in the 13th–15th centuries?",
+    options: [
+      "Europe gained direct control of Persian trade routes",
+      "Europe was essentially cut off from contact and trade with Persia, India, and China",
+      "The Catholic Church lost all political power",
+      "European populations declined due to famine"
+    ],
+    correct: 1,
+    explanation: "After Byzantine decline, Europe was largely cut off from the Eastern civilizations of Persia, India, and China — the era's main manufacturers of goods and holders of contemporary knowledge — forcing Europeans to seek other means of connecting with the East."
+  },
+  {
+    topic: "Crusades",
+    prompt: "The Crusades in the Holy Land (1096–1271) established four major crusader states that lasted until the fall of which city in 1271?",
+    options: [
+      "Jerusalem",
+      "Antioch",
+      "Acre",
+      "Constantinople"
+    ],
+    correct: 2,
+    explanation: "The crusader states, established after the Pope's 1096 call to retake the Holy Lands, were maintained for almost two centuries until the fall of the crusader city of Acre in 1271."
+  },
+  {
+    topic: "Crusades",
+    prompt: "What long-term intellectual effect did the Crusades in the Levant have on Europe?",
+    options: [
+      "They ended all interest in Greco-Roman philosophy",
+      "They allowed some lost Greco-Roman knowledge to trickle back into Europe",
+      "They caused the destruction of all European universities",
+      "They eliminated trade between Europe and Asia"
+    ],
+    correct: 1,
+    explanation: "Despite being short-lived and controversial, the Levantine crusades allowed some lost Greco-Roman knowledge to trickle back into Europe, slowly transforming European attitudes toward knowledge and science, especially after the 15th-century printing press."
+  },
+  {
+    topic: "Crusades",
+    prompt: "Crusader trade communities established by Italian traders helped propel which two city-states to prominence?",
+    options: [
+      "Florence and Milan",
+      "Genoa and Venice",
+      "Naples and Rome",
+      "Pisa and Bologna"
+    ],
+    correct: 1,
+    explanation: "Crusader trade communities established by Italian traders connected Europe with Asia's lucrative trade routes, propelling the city-states of Genoa and Venice to prominence and expanding the Venetian maritime empire."
+  },
+  {
+    topic: "Reconquista",
+    prompt: "The Reconquista was the Catholic effort to reclaim southern Spain from which group after the Arab invasion of 711 CE?",
+    options: [
+      "The Ottomans",
+      "The Moorish kingdoms",
+      "The Visigoths",
+      "The Byzantines"
+    ],
+    correct: 1,
+    explanation: "Reconquista was the Catholic effort to support northern Christian kingdoms against the remaining Moorish kingdoms of Southern Spain following the Arab invasion of 711 CE."
+  },
+  {
+    topic: "Reconquista",
+    prompt: "The Reconquista concluded in 1491 with Iberia united under which two monarchs?",
+    options: [
+      "Charlemagne and Pope Gregory I",
+      "Ferdinand and Isabella of Aragon and Castile",
+      "Philip II and Mary I",
+      "Constantine and Justinian"
+    ],
+    correct: 1,
+    explanation: "After victory in 1491, Iberia came under complete Christian control, united under the Spanish Crown and Portuguese kingdoms via Ferdinand and Isabella of Aragon and Castile."
+  },
+  {
+    topic: "Reconquista",
+    prompt: "What ominous precedent did Christian policy during the Reconquista set for the future?",
+    options: [
+      "It established the first European parliament",
+      "It forecasted the treatment of Jews, Muslims, and later Protestants under the Inquisition",
+      "It created the first standing European army",
+      "It set the precedent for the Crusades in the Holy Land"
+    ],
+    correct: 1,
+    explanation: "Christian policies in the Iberian Peninsula ominously forecasted the later treatment of Jews, Muslims, and Protestants in Catholic Europe by the Inquisition — Jews and Muslims who refused to convert were forcibly banned by decrees in 1492 and 1497."
+  },
+  {
+    topic: "Teutonic Knights",
+    prompt: "The Teutonic Knights took up crusader arms in 1348 against which of the last major pagan principalities in Europe?",
+    options: [
+      "Prussia",
+      "Poland",
+      "Lithuania",
+      "Hungary"
+    ],
+    correct: 2,
+    explanation: "After being ousted from the Levant and Hungary, the Teutonic Knights took up crusader arms against Lithuania, the last large pagan principality in Europe, starting in 1348."
+  },
+  {
+    topic: "Teutonic Knights",
+    prompt: "What long-term legacy did the Teutonic Knights leave in Eastern Europe?",
+    options: [
+      "They founded the Byzantine Empire",
+      "They laid the foundation for a Germanic settlement that would become Prussia",
+      "They converted the Ottoman Empire to Christianity",
+      "They established the Hanseatic League"
+    ],
+    correct: 1,
+    explanation: "The Teutonic Knights were largely responsible for pressuring the last major non-Christian European polity into conversion, and laid the foundation for a Germanic settlement that would later become Prussia — the German state that led German unification."
+  },
+  {
+    topic: "Ottoman Empire",
+    prompt: "The Ottoman Empire emerged from a series of emirates left behind after which group broke apart the Seljuk Empire in Anatolia?",
+    options: [
+      "The Byzantines",
+      "The Mongols",
+      "The Crusaders",
+      "The Teutonic Knights"
+    ],
+    correct: 1,
+    explanation: "The Mongols subjugated the Seljuk Turks in the 13th century and broke the Seljuk Empire in Anatolia into a series of small Muslim kingdoms called emirates, from which the Ottomans emerged."
+  },
+  {
+    topic: "Ottoman Empire",
+    prompt: "In 1453, the Ottoman Empire captured which city, ending the Byzantine Empire?",
+    options: [
+      "Jerusalem",
+      "Acre",
+      "Constantinople",
+      "Antioch"
+    ],
+    correct: 2,
+    explanation: "In 1453, the Ottoman Empire sacked and captured the lone-standing Byzantine capital of Constantinople, officially becoming the dominant power in Southeastern Europe for the next several centuries."
+  },
+  {
+    topic: "Ottoman Empire",
+    prompt: "Why did Venice, Genoa, and Hungary fail to send aid to Constantinople before its fall in 1453?",
+    options: [
+      "They were bound by a peace treaty with the Ottomans",
+      "Venice and Genoa were economic rivals of the Byzantines, and Hungary was still reeling from prior losses to the Ottomans",
+      "The pope forbade any intervention",
+      "They had already been conquered by the Ottomans"
+    ],
+    correct: 1,
+    explanation: "Being major economic rivals of the Byzantines, Venice and Genoa sent no aid, and the Kingdom of Hungary was still recovering from previous defeats at the hands of the Ottomans."
+  },
+  {
+    topic: "Ottoman Empire",
+    prompt: "What was the 'devshirme,' or blood tax, imposed by the Ottoman Empire?",
+    options: [
+      "A tax on non-Muslims",
+      "The taking of Christian boys aged 8–18 for conversion and lifelong military service",
+      "A tribute paid by Venice and Genoa",
+      "A land tax imposed on Balkan farmers"
+    ],
+    correct: 1,
+    explanation: "The devshirme, or 'blood tax,' involved taking Christian boys between ages 8 and 18 for conversion to Islam and lifelong military service, distinct from the jizya, which was a tax on non-Muslims."
+  },
+  {
+    topic: "Vikings",
+    prompt: "During which centuries did Viking raids on European monasteries and towns primarily occur?",
+    options: [
+      "5th–8th centuries",
+      "8th–12th centuries",
+      "12th–15th centuries",
+      "3rd–6th centuries"
+    ],
+    correct: 1,
+    explanation: "From the 8th through the 12th centuries CE, Vikings periodically raided monasteries and towns throughout Europe, from England and Germany down to Sicily in the Mediterranean."
+  },
+  {
+    topic: "The Inquisition",
+    prompt: "The Catholic Inquisition, sanctioned in the 12th century, formally began in what decade to combat heresy?",
+    options: [
+      "The 1050s",
+      "The 1150s",
+      "The 1250s",
+      "The 1350s"
+    ],
+    correct: 2,
+    explanation: "The Inquisition began in the 1250s CE as an attempt to suppress religious heretics and convert non-Christians, with various forms persisting until the early 1800s."
+  }
+];
+
+// -------- Quiz state & logic --------
+const NUM_QUESTIONS = 10;
+let activeSet = [];
+let currentIndex = 0;
+let correctCount = 0;
+let answeredLog = []; // 'correct' | 'wrong' per question in this set
+
+function shuffleArray(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildSet(){
+  const chosen = shuffleArray(QUESTION_BANK).slice(0, NUM_QUESTIONS);
+  // shuffle each question's options while tracking the correct answer text
+  return chosen.map(q => {
+    const correctText = q.options[q.correct];
+    const shuffledOptions = shuffleArray(q.options);
+    return {
+      topic: q.topic,
+      prompt: q.prompt,
+      options: shuffledOptions,
+      correctIndex: shuffledOptions.indexOf(correctText),
+      explanation: q.explanation
+    };
+  });
+}
+
+function startNewSet(){
+  activeSet = buildSet();
+  currentIndex = 0;
+  correctCount = 0;
+  answeredLog = new Array(activeSet.length).fill(null);
+  renderDots();
+  renderQuestion();
+  updateScore();
+}
+
+function updateScore(){
+  document.getElementById('scoreText').textContent = `${correctCount} / ${activeSet.length}`;
+}
+
+function renderDots(){
+  const dotsEl = document.getElementById('dots');
+  dotsEl.innerHTML = '';
+  activeSet.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    if(i === currentIndex) d.classList.add('current');
+    if(answeredLog[i] === 'correct') d.classList.add('done-correct');
+    if(answeredLog[i] === 'wrong') d.classList.add('done-wrong');
+    dotsEl.appendChild(d);
+  });
+}
+
+const letters = ['A','B','C','D','E'];
+
+function renderQuestion(){
+  const card = document.getElementById('quizCard');
+
+  if(currentIndex >= activeSet.length){
+    renderResults();
+    return;
+  }
+
+  const q = activeSet[currentIndex];
+
+  card.innerHTML = `
+    <div class="tag-row">
+      <span class="topic-tag">${q.topic}</span>
+      <span class="qnum">Question ${currentIndex + 1} of ${activeSet.length}</span>
+    </div>
+    <p class="prompt">${q.prompt}</p>
+    <div class="options" id="optionsWrap"></div>
+    <div class="explain" id="explainWrap"></div>
+    <div class="footer-nav">
+      <span class="hint-text" id="hintText">Choose an answer to reveal the explanation.</span>
+      <button class="next-btn" id="nextBtn">Next Question →</button>
+    </div>
+  `;
+
+  const optionsWrap = document.getElementById('optionsWrap');
+  q.options.forEach((optText, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${optText}</span>`;
+    btn.addEventListener('click', () => selectAnswer(i));
+    optionsWrap.appendChild(btn);
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    currentIndex++;
+    renderDots();
+    renderQuestion();
+  });
+}
+
+function selectAnswer(chosenIndex){
+  const q = activeSet[currentIndex];
+  const optionButtons = document.querySelectorAll('#optionsWrap .option');
+  const isCorrect = chosenIndex === q.correctIndex;
+
+  optionButtons.forEach((btn, i) => {
+    btn.disabled = true;
+    if(i === q.correctIndex){
+      btn.classList.add('correct');
+    } else if(i === chosenIndex){
+      btn.classList.add('wrong');
+    } else {
+      btn.classList.add('faded');
+    }
+  });
+
+  answeredLog[currentIndex] = isCorrect ? 'correct' : 'wrong';
+  if(isCorrect) correctCount++;
+  updateScore();
+  renderDots();
+
+  const explainWrap = document.getElementById('explainWrap');
+  explainWrap.innerHTML = `
+    <div class="verdict ${isCorrect ? 'right' : 'wrong'}">${isCorrect ? '✓ Correct' : '✗ Not quite'}</div>
+    <p>${q.explanation}</p>
+  `;
+  explainWrap.classList.add('show');
+
+  document.getElementById('hintText').style.display = 'none';
+  document.getElementById('nextBtn').classList.add('ready');
+  document.getElementById('nextBtn').textContent =
+    (currentIndex === activeSet.length - 1) ? 'See Results →' : 'Next Question →';
+}
+
+function renderResults(){
+  const card = document.getElementById('quizCard');
+  const pct = Math.round((correctCount / activeSet.length) * 100);
+  let verdict;
+  if(pct === 100) verdict = "A perfect scholar of the codex.";
+  else if(pct >= 80) verdict = "Well-versed — the material has taken hold.";
+  else if(pct >= 60) verdict = "A solid grasp, with some gaps to close.";
+  else verdict = "Worth another pass through the study guide.";
+
+  card.innerHTML = `
+    <div class="results">
+      <div class="seal">${pct}%</div>
+      <h2>${correctCount} of ${activeSet.length} Correct</h2>
+      <p>${verdict}</p>
+      <button class="btn btn-shuffle" id="retryBtn">⟲ Draw a New Set of Questions</button>
+    </div>
+  `;
+  document.getElementById('retryBtn').addEventListener('click', startNewSet);
+}
+
+document.getElementById('reshuffleBtn').addEventListener('click', startNewSet);
+
+startNewSet();
+</script>
+</body>
+</html>
