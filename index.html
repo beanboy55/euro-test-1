@@ -373,68 +373,212 @@
 <script>
 const QUESTION_BANK = [
   {
-    topic: "Fall of Rome",
-    prompt: "What made the Huns especially difficult for Roman and Persian armies to fight?",
+    topic: "The Middle Ages",
+    prompt: "This describes one of three factors that led to the decline and fall of the Western Roman Empire — a specific example being the Antonine Plague.",
     options: [
-      "They used siege engines unknown to Europe",
-      "They fought primarily with bow and arrow on horseback",
-      "They had naval superiority in the Mediterranean",
-      "They allied with the Sassanid Empire against Rome"
+      "Plague",
+      "Naval blockade",
+      "Currency collapse",
+      "Religious schism"
     ],
-    correct: 1,
-    explanation: "The Huns were steppe nomads who fought on horseback with bow and arrow, a style of mobile warfare that slow, ground-based Roman and Persian armies struggled to counter."
+    correct: 0,
+    explanation: "One of three major factors in Rome's decline and fall was plague — specifically the Antonine Plague, which spread rapidly thanks to Rome's extensive, well-maintained trade and road networks."
   },
   {
-    topic: "Fall of Rome",
-    prompt: "Which plague weakened Rome's population and military in the 2nd century CE?",
+    topic: "The Middle Ages",
+    prompt: "This describes one of three factors that led to the decline and fall of the Western Roman Empire — a specific example being conflict between rival claimants to the throne.",
     options: [
-      "The Black Death",
-      "The Justinian Plague",
-      "The Antonine Plague",
-      "The Plague of Athens"
+      "Invasions",
+      "Civil war",
+      "Plague",
+      "Trade collapse"
+    ],
+    correct: 1,
+    explanation: "Civil war was one of the three major factors — along with plague and invasions — that gradually weakened Rome's population, territory, military, central authority, and economy."
+  },
+  {
+    topic: "The Middle Ages",
+    prompt: "This describes one of three factors that led to the decline and fall of the Western Roman Empire — a specific example being Gothic and Germanic tribes pushed west by the Huns.",
+    options: [
+      "Civil war",
+      "Plague",
+      "Invasions",
+      "Famine"
     ],
     correct: 2,
-    explanation: "The Antonine Plague spread rapidly through the Roman Empire in the 2nd century CE, aided by Rome's extensive and well-maintained trade and road networks."
+    explanation: "Invasions — such as those by Gothic and Germanic tribes fleeing Hunnic pressure from the Asian steppe — were a key factor in the fall of the Western Roman Empire, alongside plague and civil war."
+  },
+  {
+    topic: "The Middle Ages",
+    prompt: "This is the political and organizational hierarchy used by European kingdoms after the fall of Rome in the 5th century.",
+    options: [
+      "Feudalism",
+      "The Papal States",
+      "The Hanseatic League",
+      "The Reconquista"
+    ],
+    correct: 0,
+    explanation: "Feudalism was the political and organizational hierarchy — built on fealty between kings, nobles, knights, and serfs — that European kingdoms relied on after Rome's collapse in the 5th century."
+  },
+  {
+    topic: "The Middle Ages",
+    prompt: "This refers to the laws and rights that granted peasants use of manorial land for sustenance, so long as labor, grain, goods, or (rarely) coins were paid as taxes for protection.",
+    options: [
+      "The Manorial Charter",
+      "Common Land",
+      "The Papal States",
+      "Serfdom Rights"
+    ],
+    correct: 1,
+    explanation: "Common Land (also called the Commons) described the land serfs were permitted to farm in exchange for labor, grain, goods, or occasionally coin, paid as taxes for the protection of their lord."
+  },
+  {
+    topic: "The Middle Ages",
+    prompt: "Provide three major threats to European states from 700–1450 CE (one of which remained a threat even after 1450 CE).",
+    options: [
+      "Arab Caliphates, Mongol hordes, and the Ottoman Empire",
+      "Vikings, Romans, and the Byzantines",
+      "The Papacy, the Hanseatic League, and Venice",
+      "The Huns, the Sassanids, and the Visigoths"
+    ],
+    correct: 0,
+    explanation: "The three major threats to European states from 700–1450 CE were the Arab Caliphates, the Mongol hordes, and the Ottoman Empire — with the Ottoman Empire remaining a major threat well after 1450."
+  },
+  {
+    topic: "The Middle Ages",
+    prompt: "Aside from Germans and Italians, this was the other ethnic group that comprised the larger states of Bohemia and Moravia in the eastern part of the Holy Roman Empire.",
+    options: [
+      "Slavs",
+      "Czechs",
+      "Balts",
+      "Magyars"
+    ],
+    correct: 1,
+    explanation: "The Czechs were the third major ethnic group — alongside Germans and Italians — that made up the feudal territories of the Holy Roman Empire, forming the states of Bohemia and Moravia."
+  },
+  {
+    topic: "The Middle Ages",
+    prompt: "This was the name for the major trade union started in 1368 that dominated Northern European port cities for several centuries.",
+    options: [
+      "The Teutonic Order",
+      "The Hanseatic League",
+      "The Venetian Compact",
+      "The Guild of Genoa"
+    ],
+    correct: 1,
+    explanation: "The Hanseatic League, founded in 1368, was a network of Northern European trade cities that dominated port-city commerce (wool, fish, lumber) for several centuries and even negotiated directly with kings."
+  },
+  {
+    topic: "The Church",
+    prompt: "This is the establishment that emerged in the 5th century and largely determined Christian doctrine in Western, Central, Northern, and parts of Southern Europe until the Protestant Reformation in the 16th century.",
+    options: [
+      "The Holy Roman Empire",
+      "The Eastern Orthodox Church",
+      "The Catholic Church",
+      "The Byzantine Senate"
+    ],
+    correct: 2,
+    explanation: "The Catholic Church emerged as the dominant religious institution of medieval Europe, largely determining Christian doctrine across most of the continent until challenged by the Protestant Reformation in the 16th century."
+  },
+  {
+    topic: "The Church",
+    prompt: "Provide the hierarchy of the Church, starting with the highest position.",
+    options: [
+      "The pope, cardinals, bishops, priests",
+      "The pope, bishops, priests, cardinals",
+      "Cardinals, the pope, bishops, priests",
+      "The pope, priests, bishops, cardinals"
+    ],
+    correct: 0,
+    explanation: "The Church hierarchy, from highest to lowest, ran: the pope (equivalent to the Emperor), cardinals (advisors), bishops (authority over a region), and priests (authority over a parish)."
+  },
+  {
+    topic: "The Church",
+    prompt: "Provide four ethnic groups that remained largely or partly unconverted to Christianity at some point from the 5th–14th centuries.",
+    options: [
+      "Balts, Celts, Germans, Slavs",
+      "Franks, Romans, Byzantines, Moors",
+      "Goths, Huns, Vandals, Vikings",
+      "Czechs, Italians, Spaniards, Poles"
+    ],
+    correct: 0,
+    explanation: "The Balts, Celts, Germans, and Slavs were among the ethnic groups that remained largely or partly unconverted pagans at various points between the 5th and 14th centuries, targeted by the Church's missionary efforts."
+  },
+  {
+    topic: "The Church",
+    prompt: "This was the Church's name for opponents of orthodox Catholic beliefs.",
+    options: [
+      "Pagans",
+      "Schismatics",
+      "Heretics",
+      "Apostates"
+    ],
+    correct: 2,
+    explanation: "Heretics was the Church's term for opponents of orthodox Catholic belief — a label that could be applied to critics of Church practice, nuanced scriptural interpreters, or those with disputed scientific theories."
+  },
+  {
+    topic: "The Church",
+    prompt: "These were the first primary separatist critics of the Catholic Church in the 12th and 13th centuries, who believed some Church practices (like the pilgrimage) were meant to extract profit rather than serve theology. Who was their leader?",
+    options: [
+      "The Hussites, led by Jan Hus",
+      "The Waldensians, led by Peter Waldo",
+      "The Copernicans, led by Nicolaus Copernicus",
+      "The Cathars, led by Arnaud Amalric"
+    ],
+    correct: 1,
+    explanation: "The Waldensians were the first major separatist critics of the Catholic Church, led by Peter Waldo, and criticized practices like the pilgrimage as profit-driven rather than theological."
+  },
+  {
+    topic: "The Church",
+    prompt: "This was the mathematician who first provided a solar model in which the sun was at the center.",
+    options: [
+      "Galileo Galilei",
+      "Nicolaus Copernicus",
+      "Johannes Kepler",
+      "Irenaeus of Lyon"
+    ],
+    correct: 1,
+    explanation: "Nicolaus Copernicus first provided a heliocentric solar model, placing the sun at the center — an idea that led to his followers being banned and persecuted by the Church from the late Middle Ages into the 20th century."
   },
   {
     topic: "Fall of Rome",
-    prompt: "Why did Germanic tribes push into the Roman Empire in the 4th century CE?",
+    prompt: "This describes the mode of warfare that made the Huns especially difficult for the slow, ground-based armies of Rome and Persia to fight.",
     options: [
-      "They were invited by the Roman Senate",
-      "Overpopulation, climate change, and pressure from Gothic tribes fleeing the Huns",
-      "They sought to convert to Christianity",
-      "Rome offered them land in exchange for taxes"
+      "Siege engines and fortification",
+      "Bow and arrow fighting on horseback",
+      "Naval raiding along the Mediterranean coast",
+      "Massed infantry phalanxes"
     ],
     correct: 1,
-    explanation: "Germanic tribes were driven into Roman territory due to overpopulation, climate changes, and displacement caused by Gothic tribes who were themselves fleeing Hunnic invaders from the Asian steppe."
+    explanation: "The Huns, like many steppe peoples, fought primarily with bow and arrow on horseback, a fast and mobile style of warfare that Rome's and Persia's slower, ground-based armies struggled to counter."
   },
   {
     topic: "Feudalism",
-    prompt: "In the manorial system, what did serfs receive in exchange for labor and agricultural dues?",
+    prompt: "In the manorial system, this is what serfs received in exchange for the labor and agricultural dues they paid to their lord.",
     options: [
-      "Full land ownership",
+      "Full ownership of their land",
       "Protection and provision during famine",
-      "A seat in the local council",
+      "A guaranteed seat on the manor council",
       "Exemption from all taxation"
     ],
     correct: 1,
-    explanation: "Serfs (peasants) were unfree laborers who worked the land for nobles and knights in exchange for protection and provisions during hardship, while generally being restricted from leaving their estate."
+    explanation: "Serfs were unfree laborers who worked the land for nobles and knights in exchange for protection and provision during hardship, generally being restricted from leaving the estate they belonged to."
   },
   {
     topic: "Feudalism",
-    prompt: "What was the primary flaw of the Manorial System when facing large outside empires?",
+    prompt: "This was the primary flaw of the Manorial System when it came to defending against large outside empires.",
     options: [
       "It had no military structure at all",
-      "It could not produce enough food",
-      "Fragmented estates could be pitted against each other by larger, more powerful empires",
-      "It relied entirely on mercenaries"
+      "Fragmented, rival estates could be pitted against one another by larger, more powerful empires",
+      "It could not produce enough food to sustain armies",
+      "It relied entirely on foreign mercenaries"
     ],
-    correct: 2,
-    explanation: "While the system worked reasonably well against bandits and small raids, invading empires could exploit rivalries between competing European estates and small states, ultimately overwhelming them due to superior military and economic power."
+    correct: 1,
+    explanation: "While the manorial system offered decent protection against bandits and raiders, it often failed against larger outside empires, which could exploit rivalries between competing European estates and ultimately overpower them."
   },
   {
     topic: "Feudalism",
-    prompt: "The Holy Roman Empire was founded by which Frankish king in the 9th century CE?",
+    prompt: "The Holy Roman Empire was created by this Frankish king in the 9th century CE.",
     options: [
       "Clovis",
       "Charlemagne",
@@ -442,47 +586,23 @@ const QUESTION_BANK = [
       "Pepin the Short"
     ],
     correct: 1,
-    explanation: "The Holy Roman Empire traces its founding to the Frankish king Charlemagne and his Carolingian Empire in the 9th century CE, though it remained a largely disunited, loosely federated collection of German, Czech, and Italian states."
-  },
-  {
-    topic: "Feudalism",
-    prompt: "Despite existing for roughly 1,000 years, why is the Holy Roman Empire often described as ineffective?",
-    options: [
-      "It had no emperor at all",
-      "It was a disunited mix of feudal states that elected (and sometimes ignored) the Emperor",
-      "It was conquered repeatedly by the Vikings",
-      "It banned all trade with neighboring states"
-    ],
-    correct: 1,
-    explanation: "The HRE functioned much like other fragmented collections of feudal estates — a mix of German, Czech, and Italian territories that elected the Emperor and did not always obey him."
+    explanation: "The Holy Roman Empire was created by the Frankish king Charlemagne in the 9th century CE, following the conquests of his Carolingian Empire."
   },
   {
     topic: "Medieval Economics",
-    prompt: "What role did municipal craft guilds play in medieval towns?",
+    prompt: "This is what municipal craft guilds primarily controlled in medieval towns.",
     options: [
-      "They served as the region's military defense force",
-      "They regulated commerce, including prices, employment, quality, and production techniques",
-      "They collected taxes on behalf of the pope",
-      "They managed the Church's landholdings"
+      "Regional military defense",
+      "Commerce and trade, including prices, employment, quality, and production techniques",
+      "Tax collection on behalf of the pope",
+      "Church landholdings"
     ],
     correct: 1,
-    explanation: "Craft guilds were organizations of local craftsmen and merchants licensed by city governments; they dictated commerce and trade, sometimes setting minimum or maximum prices, employment terms, and production standards."
+    explanation: "Craft guilds, comprised of local craftsmen and merchants licensed by city governments, dictated commerce and trade, sometimes setting minimum or maximum prices, employment terms, and even production techniques."
   },
   {
     topic: "Medieval Economics",
-    prompt: "The Hanseatic League, established in 1368, was primarily known for dominating trade in which goods?",
-    options: [
-      "Silk and porcelain",
-      "Wool, fish, and lumber",
-      "Gold and silver coinage",
-      "Wine and olive oil"
-    ],
-    correct: 1,
-    explanation: "The Hanseatic League was a network of powerful Northern European trade cities that dominated trade in goods like wool, fish, and lumber, and was influential enough to negotiate directly with kings."
-  },
-  {
-    topic: "Medieval Economics",
-    prompt: "Which two Italian city-states rose to prominence through trade in spices and exotic goods from the Eastern Mediterranean?",
+    prompt: "These two Italian city-states rose to prominence through trade in spices and exotic goods from the Eastern Mediterranean, along with early financial institutions like banks.",
     options: [
       "Florence and Milan",
       "Rome and Naples",
@@ -490,11 +610,11 @@ const QUESTION_BANK = [
       "Pisa and Turin"
     ],
     correct: 2,
-    explanation: "Venice and Genoa became wealthy trade city-states focused on spices and exotic goods from the Eastern Mediterranean, along with early financial institutions such as banks."
+    explanation: "Venice and Genoa became wealthy trade city-states through the Eastern Mediterranean spice and exotic-goods trade, along with early financial institutions such as banks."
   },
   {
     topic: "Black Death",
-    prompt: "What bacterium caused the Black Death, and where did it originate?",
+    prompt: "This bacterium caused the Black Death, and this is where it originated.",
     options: [
       "Vibrio cholerae, originating in India",
       "Yersinia pestis, originating in China",
@@ -506,7 +626,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Black Death",
-    prompt: "Roughly what percentage of the total European population died from the Black Death?",
+    prompt: "This is roughly the percentage of the total European population that died from the Black Death.",
     options: [
       "5–10%",
       "15–20%",
@@ -514,11 +634,11 @@ const QUESTION_BANK = [
       "75–90%"
     ],
     correct: 2,
-    explanation: "While infected individuals died at rates of 50–90%, the plague as a whole wiped out an estimated 35–50% of the total European population, hitting urban centers hardest."
+    explanation: "While infected individuals died at rates of 50–90%, the Black Death as a whole wiped out an estimated 35–50% of the total European population."
   },
   {
     topic: "Black Death",
-    prompt: "Which areas of Europe were hit hardest by the Black Death?",
+    prompt: "This is the area of Europe hit hardest by the Black Death.",
     options: [
       "Rural, inland farming communities",
       "Mountain villages",
@@ -530,7 +650,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Catholic Church",
-    prompt: "According to 'The Moody Handbook of Theology,' what year marks the official beginning of the Roman Catholic Church?",
+    prompt: "According to 'The Moody Handbook of Theology,' this is the year that marks the official beginning of the Roman Catholic Church.",
     options: [
       "313 C.E.",
       "380 C.E.",
@@ -538,11 +658,11 @@ const QUESTION_BANK = [
       "1054 C.E."
     ],
     correct: 2,
-    explanation: "590 C.E. marks the beginning of Pope Gregory I's papacy, during which lands controlled by papal authority consolidated into the Papal States, marking what some scholars consider the true start of the institutional Catholic Church."
+    explanation: "590 C.E. marks the beginning of Pope Gregory I's papacy, during which lands controlled by papal authority consolidated into the Papal States — considered by some the true start of the institutional Catholic Church."
   },
   {
     topic: "Catholic Church",
-    prompt: "Who became the leading evangelist to the Gentiles after a conversion experience on the road to Damascus?",
+    prompt: "This apostle became the greatest evangelist of the early Christian church after a blinding vision of Christ on the road to Damascus.",
     options: [
       "Simon Peter",
       "James, brother of Jesus",
@@ -550,11 +670,11 @@ const QUESTION_BANK = [
       "Irenaeus of Lyon"
     ],
     correct: 2,
-    explanation: "Saul, once a persecutor of Jewish Christians, converted after a vision of Christ on the road to Damascus, adopted the name Paul, and became the early church's greatest evangelist to the Gentiles."
+    explanation: "Saul, once a persecutor of Jewish Christians, converted after a vision of Christ on the road to Damascus, adopted the name Paul, and became the early church's greatest evangelist, directing his ministry mainly to Gentiles."
   },
   {
     topic: "Catholic Church",
-    prompt: "In 313 C.E., Emperor Constantine legalized Christianity. What happened in 380 C.E.?",
+    prompt: "In 313 C.E., Constantine legalized Christianity. This is what happened in 380 C.E.",
     options: [
       "The Great Schism occurred",
       "Roman Catholicism became the official state religion of Rome",
@@ -562,23 +682,11 @@ const QUESTION_BANK = [
       "Pope Gregory I began his papacy"
     ],
     correct: 1,
-    explanation: "In 380 C.E., Roman Catholicism became the official religion of the Roman Empire, a step beyond Constantine's 313 C.E. legalization of Christianity."
+    explanation: "In 380 C.E., Roman Catholicism became the official religion of the Roman Empire — a step beyond Constantine's 313 C.E. legalization of Christianity."
   },
   {
     topic: "Catholic Church",
-    prompt: "In the Church's hierarchy, which role was considered roughly equivalent to a Roman provincial governor?",
-    options: [
-      "Pope",
-      "Cardinal",
-      "Bishop",
-      "Priest"
-    ],
-    correct: 2,
-    explanation: "Bishops held authority over a cathedral or region, functioning similarly to how Roman governors administered provinces, while priests were more akin to local town officials over a single parish."
-  },
-  {
-    topic: "Catholic Church",
-    prompt: "What event in 1054 C.E. formally divided the Roman Catholic and Eastern Orthodox churches?",
+    prompt: "This event in 1054 C.E. formally divided the Roman Catholic and Eastern Orthodox churches.",
     options: [
       "The Council of Nicaea",
       "The Council of Chalcedon",
@@ -590,7 +698,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Catholic Church",
-    prompt: "What was the 'top-down conversion' approach used by Catholic missionaries?",
+    prompt: "This describes the 'top-down conversion' approach used by Catholic missionaries.",
     options: [
       "Converting entire populations simultaneously through mass baptism",
       "Converting tribal or regional leaders first, who then enforced Catholicism on their subjects",
@@ -602,19 +710,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Catholic Church",
-    prompt: "The Waldensians, followers of Peter Waldo, were persecuted primarily for criticizing which Church practice?",
-    options: [
-      "Confession",
-      "The pilgrimage",
-      "Infant baptism",
-      "The election of bishops"
-    ],
-    correct: 1,
-    explanation: "The Waldensians criticized Catholic practices such as the pilgrimage — paid journeys to see, touch, or purchase 'sacred' relics — which they viewed as a means for the Church to earn money."
-  },
-  {
-    topic: "Catholic Church",
-    prompt: "What did followers of Jan Hus (the Hussites) criticize about the Catholic Church?",
+    prompt: "This is what followers of Jan Hus, the Hussites, criticized about the Catholic Church.",
     options: [
       "The Church's tolerance of pagan holidays",
       "Clerical land holdings and wealth, and the claim that only clergy could preach",
@@ -626,19 +722,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Catholic Church",
-    prompt: "Followers of Nicolaus Copernicus were persecuted by the Church primarily because his heliocentric model contradicted what?",
-    options: [
-      "Church teachings on original sin",
-      "Biblical accounts of a geocentric universe",
-      "The doctrine of transubstantiation",
-      "The authority of the pope"
-    ],
-    correct: 1,
-    explanation: "Copernicus's heliocentric solar system model contradicted biblical accounts of a geocentric universe and divine celestial bodies, leading to persecution of his followers from the late Middle Ages into the 20th century."
-  },
-  {
-    topic: "Catholic Church",
-    prompt: "Despite its repressive tendencies, what positive legacy did the medieval Church leave behind?",
+    prompt: "Despite its repressive tendencies, this positive legacy is credited to the medieval Church.",
     options: [
       "It abolished serfdom",
       "It was the primary record-keeper of medieval history, theology, and knowledge, and established universities",
@@ -646,11 +730,11 @@ const QUESTION_BANK = [
       "It unified Europe under a single monarch"
     ],
     correct: 1,
-    explanation: "While holding a monopoly on literacy, the Church served as the primary — sometimes sole — record keeper of medieval history, theology, knowledge, philosophy, art, and was responsible for establishing educational institutions and universities."
+    explanation: "While holding a monopoly on literacy, the Church served as the primary — sometimes sole — record keeper of medieval history, theology, knowledge, philosophy, and art, and was responsible for establishing universities."
   },
   {
     topic: "Byzantine Empire",
-    prompt: "The Byzantine Empire was the continuation of the Roman Empire by the Greeks, ruled from which capital?",
+    prompt: "The Byzantine Empire was the continuation of the Roman Empire by the Greeks, ruled from this capital.",
     options: [
       "Rome",
       "Alexandria",
@@ -662,19 +746,19 @@ const QUESTION_BANK = [
   },
   {
     topic: "Byzantine Empire",
-    prompt: "For roughly 800 years, the Byzantine Empire served Europe as a bulwark against what?",
+    prompt: "For roughly 800 years, this is what the Byzantine Empire served as for Europe (aside from their invasion into Spain).",
     options: [
-      "Viking raids",
-      "The main thrusts of Muslim invasions (aside from Spain)",
-      "Mongol invasions",
-      "The Hanseatic League's economic dominance"
+      "A bulwark against the main thrusts of Muslim invasions",
+      "A trading partner exclusively with the Vikings",
+      "A defense against Mongol invasions",
+      "The primary rival of the Hanseatic League"
     ],
-    correct: 1,
+    correct: 0,
     explanation: "The Byzantines served as a bulwark against the main thrusts of Muslim invasions of Europe for roughly 800 years, with Spain being a notable exception where Muslim forces did invade."
   },
   {
     topic: "Byzantine Empire",
-    prompt: "What major consequence did Europe face after the Byzantine Empire's decline in the 13th–15th centuries?",
+    prompt: "This is the major consequence Europe faced after the Byzantine Empire's decline in the 13th–15th centuries.",
     options: [
       "Europe gained direct control of Persian trade routes",
       "Europe was essentially cut off from contact and trade with Persia, India, and China",
@@ -686,7 +770,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Crusades",
-    prompt: "The Crusades in the Holy Land (1096–1271) established four major crusader states that lasted until the fall of which city in 1271?",
+    prompt: "The Crusades in the Holy Land (1096–1271) established four major crusader states that lasted until the fall of this city in 1271.",
     options: [
       "Jerusalem",
       "Antioch",
@@ -698,7 +782,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Crusades",
-    prompt: "What long-term intellectual effect did the Crusades in the Levant have on Europe?",
+    prompt: "This long-term intellectual effect resulted from the Crusades in the Levant, particularly after the invention of the printing press.",
     options: [
       "They ended all interest in Greco-Roman philosophy",
       "They allowed some lost Greco-Roman knowledge to trickle back into Europe",
@@ -706,11 +790,11 @@ const QUESTION_BANK = [
       "They eliminated trade between Europe and Asia"
     ],
     correct: 1,
-    explanation: "Despite being short-lived and controversial, the Levantine crusades allowed some lost Greco-Roman knowledge to trickle back into Europe, slowly transforming European attitudes toward knowledge and science, especially after the 15th-century printing press."
+    explanation: "Despite being short-lived and controversial, the Levantine crusades allowed some lost Greco-Roman knowledge to trickle back into Europe, slowly transforming European attitudes toward knowledge and science."
   },
   {
     topic: "Crusades",
-    prompt: "Crusader trade communities established by Italian traders helped propel which two city-states to prominence?",
+    prompt: "Crusader trade communities established by Italian traders helped propel these two city-states to prominence.",
     options: [
       "Florence and Milan",
       "Genoa and Venice",
@@ -718,11 +802,11 @@ const QUESTION_BANK = [
       "Pisa and Bologna"
     ],
     correct: 1,
-    explanation: "Crusader trade communities established by Italian traders connected Europe with Asia's lucrative trade routes, propelling the city-states of Genoa and Venice to prominence and expanding the Venetian maritime empire."
+    explanation: "Crusader trade communities established by Italian traders connected Europe with Asia's lucrative trade routes, propelling the city-states of Genoa and Venice to prominence."
   },
   {
     topic: "Reconquista",
-    prompt: "The Reconquista was the Catholic effort to reclaim southern Spain from which group after the Arab invasion of 711 CE?",
+    prompt: "The Reconquista was the Catholic effort to reclaim southern Spain from this group after the Arab invasion of 711 CE.",
     options: [
       "The Ottomans",
       "The Moorish kingdoms",
@@ -734,7 +818,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Reconquista",
-    prompt: "The Reconquista concluded in 1491 with Iberia united under which two monarchs?",
+    prompt: "The Reconquista concluded in 1491 with Iberia united under these two monarchs.",
     options: [
       "Charlemagne and Pope Gregory I",
       "Ferdinand and Isabella of Aragon and Castile",
@@ -745,20 +829,8 @@ const QUESTION_BANK = [
     explanation: "After victory in 1491, Iberia came under complete Christian control, united under the Spanish Crown and Portuguese kingdoms via Ferdinand and Isabella of Aragon and Castile."
   },
   {
-    topic: "Reconquista",
-    prompt: "What ominous precedent did Christian policy during the Reconquista set for the future?",
-    options: [
-      "It established the first European parliament",
-      "It forecasted the treatment of Jews, Muslims, and later Protestants under the Inquisition",
-      "It created the first standing European army",
-      "It set the precedent for the Crusades in the Holy Land"
-    ],
-    correct: 1,
-    explanation: "Christian policies in the Iberian Peninsula ominously forecasted the later treatment of Jews, Muslims, and Protestants in Catholic Europe by the Inquisition — Jews and Muslims who refused to convert were forcibly banned by decrees in 1492 and 1497."
-  },
-  {
     topic: "Teutonic Knights",
-    prompt: "The Teutonic Knights took up crusader arms in 1348 against which of the last major pagan principalities in Europe?",
+    prompt: "The Teutonic Knights took up crusader arms in 1348 against this, the last large pagan principality in Europe.",
     options: [
       "Prussia",
       "Poland",
@@ -770,7 +842,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Teutonic Knights",
-    prompt: "What long-term legacy did the Teutonic Knights leave in Eastern Europe?",
+    prompt: "This long-term legacy is credited to the Teutonic Knights in Eastern Europe.",
     options: [
       "They founded the Byzantine Empire",
       "They laid the foundation for a Germanic settlement that would become Prussia",
@@ -782,7 +854,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Ottoman Empire",
-    prompt: "The Ottoman Empire emerged from a series of emirates left behind after which group broke apart the Seljuk Empire in Anatolia?",
+    prompt: "The Ottoman Empire emerged from a series of emirates left behind after this group broke apart the Seljuk Empire in Anatolia.",
     options: [
       "The Byzantines",
       "The Mongols",
@@ -794,7 +866,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Ottoman Empire",
-    prompt: "In 1453, the Ottoman Empire captured which city, ending the Byzantine Empire?",
+    prompt: "In 1453, the Ottoman Empire captured this city, ending the Byzantine Empire.",
     options: [
       "Jerusalem",
       "Acre",
@@ -806,19 +878,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Ottoman Empire",
-    prompt: "Why did Venice, Genoa, and Hungary fail to send aid to Constantinople before its fall in 1453?",
-    options: [
-      "They were bound by a peace treaty with the Ottomans",
-      "Venice and Genoa were economic rivals of the Byzantines, and Hungary was still reeling from prior losses to the Ottomans",
-      "The pope forbade any intervention",
-      "They had already been conquered by the Ottomans"
-    ],
-    correct: 1,
-    explanation: "Being major economic rivals of the Byzantines, Venice and Genoa sent no aid, and the Kingdom of Hungary was still recovering from previous defeats at the hands of the Ottomans."
-  },
-  {
-    topic: "Ottoman Empire",
-    prompt: "What was the 'devshirme,' or blood tax, imposed by the Ottoman Empire?",
+    prompt: "This describes the 'devshirme,' or blood tax, imposed by the Ottoman Empire.",
     options: [
       "A tax on non-Muslims",
       "The taking of Christian boys aged 8–18 for conversion and lifelong military service",
@@ -830,7 +890,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "Vikings",
-    prompt: "During which centuries did Viking raids on European monasteries and towns primarily occur?",
+    prompt: "These are the centuries during which Viking raids on European monasteries and towns primarily occurred.",
     options: [
       "5th–8th centuries",
       "8th–12th centuries",
@@ -842,7 +902,7 @@ const QUESTION_BANK = [
   },
   {
     topic: "The Inquisition",
-    prompt: "The Catholic Inquisition, sanctioned in the 12th century, formally began in what decade to combat heresy?",
+    prompt: "The Catholic Inquisition, sanctioned in the 12th century, formally began in this decade to combat heresy.",
     options: [
       "The 1050s",
       "The 1150s",
